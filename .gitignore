@@ -1,0 +1,15 @@
+# Dependencies (dev-only — never deploy these)
+node_modules/
+package.json
+package-lock.json
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Local build/preview artifacts
+_verify_*.png
+*_preview.png

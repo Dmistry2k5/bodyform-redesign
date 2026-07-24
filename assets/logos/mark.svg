@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- outer motion ring -->
+  <circle cx="50" cy="50" r="44" stroke="#0E6E63" stroke-width="3.5"/>
+  <!-- inner motion arc (movement trail) -->
+  <path d="M18 62 A34 34 0 0 1 24 30" stroke="#5FC9B4" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- figure: head -->
+  <circle cx="57" cy="30" r="7.5" stroke="#0E6E63" stroke-width="3.5"/>
+  <!-- figure: torso / spine flowing S curve -->
+  <path d="M55 40 C50 48 58 54 52 62 C48 68 40 70 36 78" stroke="#0E6E63" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- figure: forward arm reaching -->
+  <path d="M54 47 C62 45 70 47 74 40" stroke="#0E6E63" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- figure: front leg stride -->
+  <path d="M52 62 C60 64 66 60 70 66" stroke="#0E6E63" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- accent pulse dot -->
+  <circle cx="74" cy="40" r="3.2" fill="#E8A06B" stroke="none"/>
+</svg>
