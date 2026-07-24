@@ -7,22 +7,22 @@
    ============================================================ */
 
 :root {
-  /* ---- BRAND COLOURS (edit these to match brand exactly) ---- */
-  --brand:        #0E6E63;   /* primary deep teal-green   */
-  --brand-2:      #0A4A43;   /* darker teal               */
-  --brand-deep:   #06302C;   /* near-black teal (bg)      */
-  --mint:         #5FC9B4;   /* fresh mint accent         */
-  --mint-soft:    #BFEADF;   /* pale mint                 */
-  --accent:       #E8A06B;   /* warm amber / sand accent  */
-  --accent-2:     #F2C79A;   /* light sand                */
+  /* ---- BRAND COLOURS (sampled from the Bodyform logo: navy + orange) ---- */
+  --brand:        #1F2A48;   /* deep navy (primary)       */
+  --brand-2:      #172038;   /* darker navy               */
+  --brand-deep:   #0E1526;   /* near-black navy (bg)      */
+  --mint:         #F6893C;   /* warm mid-orange highlight */
+  --mint-soft:    #FCE0CB;   /* pale peach fill           */
+  --accent:       #F26A21;   /* vivid brand orange (CTAs) */
+  --accent-2:     #FF8B4D;   /* light orange              */
 
   /* ---- NEUTRALS ---- */
-  --ink:          #0B1F1C;   /* headings / near-black     */
-  --body:         #2F3D3A;   /* body text                 */
-  --muted:        #6A7B77;   /* muted text                */
-  --line:         #DDE8E4;   /* hairlines                 */
-  --paper:        #F6FAF8;   /* page background           */
-  --paper-2:      #ECF4F1;   /* alt section bg            */
+  --ink:          #141B2B;   /* headings / navy-black     */
+  --body:         #3A4457;   /* body text                 */
+  --muted:        #6B7688;   /* muted text                */
+  --line:         #E4E7EE;   /* hairlines                 */
+  --paper:        #F7F8FB;   /* page background           */
+  --paper-2:      #EEF1F6;   /* alt section bg            */
   --white:        #FFFFFF;
 
   /* ---- TYPE ---- */
@@ -103,7 +103,8 @@ h1,h2,h3,h4 { font-family: var(--font-display); color: var(--ink); font-weight: 
 .nav.scrolled { background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 1px 0 var(--line); padding-block: 11px; }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand-lockup { display: flex; align-items: center; gap: 12px; }
-.brand-lockup .mark { width: 46px; height: 46px; flex: none; }
+.brand-lockup .mark { width: 44px; height: 44px; flex: none; color: var(--brand); }
+.nav.on-dark:not(.scrolled) .brand-lockup .mark { color: #fff; }
 .brand-lockup .wm { display: flex; flex-direction: column; line-height: 1; }
 .brand-lockup .wm b { font-family: var(--font-display); font-weight: 800; font-size: 1.18rem; letter-spacing: -.03em; color: var(--ink); }
 .brand-lockup .wm span { font-size: .62rem; letter-spacing: .32em; text-transform: uppercase; color: var(--brand); font-weight: 600; margin-top: 3px; }
@@ -157,7 +158,7 @@ h1,h2,h3,h4 { font-family: var(--font-display); color: var(--ink); font-weight: 
    HERO
    ============================================================ */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; color: #fff; overflow: hidden; padding-top: 96px; }
-.hero-bg { position: absolute; inset: 0; z-index: 0; background: var(--brand-deep) url('https://www.trybloom.ai/img/4629713c-af92-44b9-8930-c898d51b712d') center/cover no-repeat; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; background: var(--brand-deep) url('../assets/img/bg-hero.jpg') center/cover no-repeat; }
 .hero-bg canvas { width: 100%; height: 100%; display: block; }
 .hero-bg video { position:absolute; inset:0; width:100%; height:100%; object-fit: cover; }
 .hero-bg::after { content:""; position:absolute; inset:0;
@@ -247,7 +248,7 @@ h1,h2,h3,h4 { font-family: var(--font-display); color: var(--ink); font-weight: 
    PROCESS
    ============================================================ */
 .process { background: var(--brand-deep); color:#fff; border-radius: var(--radius-xl); padding: clamp(40px,6vw,72px); position:relative; overflow:hidden; }
-.process::before { content:""; position:absolute; inset:0; background: url('https://www.trybloom.ai/img/e69cb7b0-a0ac-4f4e-878e-ae31a00fb362') center/cover no-repeat; opacity:.22; mix-blend-mode: screen; }
+.process::before { content:""; position:absolute; inset:0; background: url('../assets/img/bg-ripple.jpg') center/cover no-repeat; opacity:.20; mix-blend-mode: luminosity; }
 .process::after { content:""; position:absolute; inset:-40%; background: radial-gradient(40% 40% at 80% 10%, color-mix(in srgb,var(--brand) 70%, transparent), transparent 70%); }
 .process .eyebrow { background: rgba(255,255,255,.1); color: var(--mint); }
 .process h2 { color:#fff; position:relative; }
@@ -266,6 +267,14 @@ h1,h2,h3,h4 { font-family: var(--font-display); color: var(--ink); font-weight: 
 .member { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow:hidden; display:grid; grid-template-columns: 42% 1fr; transition: box-shadow .4s var(--ease), transform .4s var(--ease); }
 .member:hover { box-shadow: var(--shadow-lg); transform: translateY(-6px); }
 .member .ph { position:relative; overflow:hidden; background: var(--paper-2); }
+.ph-placeholder { display:grid; place-items:center; align-content:center; gap:10px; min-height:300px;
+  background: linear-gradient(150deg, var(--brand), var(--brand-deep)); }
+.ph-placeholder.alt { background: linear-gradient(150deg, #26335a, var(--brand-2)); }
+.ph-placeholder .ini { font-family: var(--font-display); font-weight:800; font-size:4.4rem; color:#fff;
+  width:110px; height:110px; border-radius:50%; display:grid; place-items:center;
+  background: rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.18); }
+.ph-placeholder .ini::after { content:""; position:absolute; }
+.ph-placeholder small { color: var(--accent); font-weight:600; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; opacity:.9; }
 .member .ph img { width:100%; height:100%; object-fit: cover; min-height: 260px; transition: transform .6s var(--ease); }
 .member:hover .ph img { transform: scale(1.05); }
 .member .info { padding: 26px 24px; }
@@ -421,11 +430,16 @@ h1,h2,h3,h4 { font-family: var(--font-display); color: var(--ink); font-weight: 
 /* ============================================================
    REVEAL ANIMATIONS
    ============================================================ */
-html.js .reveal { opacity:0; transform: translateY(34px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-.reveal.in { opacity:1; transform:none; }
-.reveal[data-d="1"]{ transition-delay:.1s } .reveal[data-d="2"]{ transition-delay:.2s }
-.reveal[data-d="3"]{ transition-delay:.3s } .reveal[data-d="4"]{ transition-delay:.4s }
-@media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none} *{animation-duration:.001ms!important} }
+/* Content is ALWAYS visible by default. It is only hidden once JS has
+   confirmed it can animate it back in (.armed), and a failsafe force-shows
+   everything regardless. Text can never get stuck invisible. */
+.reveal { opacity: 1; transform: none; }
+.reveal.armed { opacity: 0; transform: translateY(32px); }
+.reveal.in { opacity: 1 !important; transform: none !important;
+  transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal[data-d="1"].in{ transition-delay:.08s } .reveal[data-d="2"].in{ transition-delay:.16s }
+.reveal[data-d="3"].in{ transition-delay:.24s } .reveal[data-d="4"].in{ transition-delay:.32s }
+@media (prefers-reduced-motion: reduce){ .reveal,.reveal.armed{opacity:1!important;transform:none!important;transition:none} *{animation-duration:.001ms!important} }
 
 /* ============================================================
    RESPONSIVE

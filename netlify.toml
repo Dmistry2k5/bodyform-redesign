@@ -1,6 +1,7 @@
 # Netlify configuration for Bodyform Physiotherapy
 [build]
   publish = "."
+  command = "echo 'Static site — no build step needed'"
 
 # Security + caching headers
 [[headers]]

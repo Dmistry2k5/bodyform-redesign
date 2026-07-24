@@ -45,16 +45,14 @@
       p.style.strokeDashoffset = len;
     });
     const tl = gsap.timeline({ onComplete: endIntro });
-    tl.to('.loader-mark .dl', { strokeDashoffset: 0, duration: 1.4, stagger: .12, ease: 'power2.inOut' })
-      .to('.pulse-dot', { opacity: 1, scale: 1.6, transformOrigin: 'center', duration: .3, yoyo: true, repeat: 1 }, '-=.3')
-      .to('.loader-word b', { y: '0%', duration: .8, ease: 'power4.out' }, '-=.4')
+    tl.to('.loader-mark .dl', { strokeDashoffset: 0, duration: 1.3, stagger: .16, ease: 'power2.inOut' })
+      .to('.pulse-dot', { opacity: 1, scale: 1.5, transformOrigin: 'center', duration: .35, yoyo: true, repeat: 1 }, '-=.25')
+      .to('.loader-word b', { y: '0%', duration: .8, ease: 'power4.out' }, '-=.45')
       .to('.loader-word span', { opacity: 1, duration: .6 }, '-=.4')
-      .to('.loader-stage', { scale: .92, opacity: 0, duration: .6, ease: 'power2.in' }, '+=.5')
-      // the runner dashes across and off to the right
-      .fromTo('.loader-runner',
-        { x: 0, y: 0, opacity: 1, rotation: -4 },
-        { x: window.innerWidth + 220, duration: 1.05, ease: 'power2.in' }, '-=.35')
-      .to('.loader-runner', { opacity: 0, duration: .2 }, '-=.2');
+      .to({}, { duration: .55 })
+      // the finished logo docks upward — "moves onto the site"
+      .to('.loader-stage', { y: () => -(window.innerHeight / 2) + 70, scale: .3, duration: .95, ease: 'power3.inOut' })
+      .to('.loader-stage', { opacity: 0, duration: .3 }, '-=.25');
   }
 
   $('#skipIntro')?.addEventListener('click', endIntro);
@@ -73,10 +71,10 @@
     const ctx = cv.getContext('2d');
     let w, h, dpr, t = 0, raf;
     const waves = [
-      { amp: 42, len: .010, sp: .018, y: .70, col: 'rgba(95,201,180,.28)' },
-      { amp: 58, len: .008, sp: .012, y: .78, col: 'rgba(14,110,99,.35)' },
-      { amp: 34, len: .014, sp: .022, y: .86, col: 'rgba(191,234,223,.20)' },
-      { amp: 70, len: .006, sp: .008, y: .94, col: 'rgba(6,48,44,.45)' }
+      { amp: 42, len: .010, sp: .018, y: .70, col: 'rgba(242,106,33,.16)' },
+      { amp: 58, len: .008, sp: .012, y: .78, col: 'rgba(31,42,72,.45)' },
+      { amp: 34, len: .014, sp: .022, y: .86, col: 'rgba(255,139,77,.12)' },
+      { amp: 70, len: .006, sp: .008, y: .94, col: 'rgba(14,21,38,.55)' }
     ];
     const dots = Array.from({ length: 46 }, () => ({
       x: Math.random(), y: Math.random(), r: Math.random() * 2 + .6,
@@ -95,7 +93,7 @@
         const px = d.x * w + Math.sin(d.ph) * 14;
         const py = (d.y + Math.sin(t * d.sp * 60 + d.ph) * .01) * h;
         ctx.beginPath(); ctx.arc(px, py, d.r, 0, 6.283);
-        ctx.fillStyle = 'rgba(191,234,223,' + (0.10 + Math.abs(Math.sin(d.ph)) * .18) + ')';
+        ctx.fillStyle = 'rgba(255,180,120,' + (0.10 + Math.abs(Math.sin(d.ph)) * .22) + ')';
         ctx.fill();
       });
       // waves
@@ -150,12 +148,20 @@
   }));
 
   /* -------------------------------------------------
-     4. SCROLL REVEALS
+     4. SCROLL REVEALS  (fail-safe: content never stays hidden)
   --------------------------------------------------*/
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { threshold: .14, rootMargin: '0px 0px -60px 0px' });
-  $$('.reveal').forEach(el => io.observe(el));
+  const revealAll = () => $$('.reveal').forEach(el => { el.classList.remove('armed'); el.classList.add('in'); });
+  try {
+    if ('IntersectionObserver' in window && !reduced) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.remove('armed'); en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: .12, rootMargin: '0px 0px -50px 0px' });
+      $$('.reveal').forEach(el => { el.classList.add('armed'); io.observe(el); });
+    } else { revealAll(); }
+  } catch (e) { revealAll(); }
+  // Hard failsafe — if anything hitches, force every section visible.
+  setTimeout(revealAll, 3200);
+  window.addEventListener('load', () => setTimeout(revealAll, 1200));
 
   /* -------------------------------------------------
      5. STAT COUNTERS

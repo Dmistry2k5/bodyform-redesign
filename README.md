@@ -29,7 +29,8 @@ python3 -m http.server 8080
 ## 🎨 Customise
 - **Brand colours** — everything themes from CSS variables at the top of `css/styles.css` (`--brand`, `--mint`, `--accent`). Change three values, the whole site re-themes.
 - **Logo** — the animated mark lives inline in `index.html` (and `assets/logos/`). Swap in the real traced logo when ready.
-- **Real photos** — currently linked from the live site + Bloom. Download originals into `assets/img/` and update the `src`s for a fully self-hosted site.
+- **Team photos** — the Team section uses branded placeholders. Drop `ammit.jpg` and `amisha.jpg` into `assets/img/` and replace the `.ph-placeholder` divs in `index.html` with `<div class="ph"><img src="assets/img/ammit.jpg" alt="Ammit"></div>`.
+- **Backgrounds** — the hero/process/about images are self-hosted in `assets/img/` (Bloom-generated, duotoned to the navy/orange brand).
 - **Background video** — uncomment the `<video>` block in the hero and add your MP4s to `assets/video/`.
 - **Prices & testimonials** — placeholders are flagged in the markup; swap in real fees and Google reviews.
 - **Live AI chatbot** — see the commented `askLiveAI()` stub in `js/chatbot.js`.
